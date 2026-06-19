@@ -1,0 +1,48 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:6.0
+    container_name: lab-booking-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    networks:
+      - lab-booking-network
+
+  server:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: lab-booking-server
+    ports:
+      - "5000:5000"
+    environment:
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/lab_test_booking
+      - JWT_SECRET=super_secret_lab_jwt_token_2026_dev
+      - NODE_ENV=development
+    depends_on:
+      - mongodb
+    networks:
+      - lab-booking-network
+
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: lab-booking-client
+    ports:
+      - "5173:5173"
+    depends_on:
+      - server
+    networks:
+      - lab-booking-network
+
+volumes:
+  mongo-data:
+
+networks:
+  lab-booking-network:
+    driver: bridge
