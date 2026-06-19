@@ -1,77 +1,111 @@
-# Lab Test Booking Platform
+# LabFlow - Complete Lab Test Booking & Diagnostics Platform
 
-A premium, full-stack Lab Test Booking platform featuring distinct portals for Patients, Lab Partners, and Platform Admins. Built with React (Vite) + Vanilla CSS on the frontend, and Node.js + Express + MongoDB + Socket.io on the backend.
+LabFlow is a premium, full-stack healthcare platform connecting patients with diagnostic laboratories. It provides a seamless digital experience for booking clinical tests, managing home sample collections, and delivering digital PDF results.
 
-## Key Features
+The platform is split into three powerful portals: **Patient Portal**, **Lab Partner Portal**, and **Admin Dashboard**.
 
-- **Patient Portal**: Browse & compare test packages/prices from various labs, book lab tests, select walk-in slots or home collection address, pay securely with PayHere checkout, track the collection agent live via Google Maps + WebSockets, and download digital PDF results.
-- **Lab Partner Portal**: Manage available slots, test catalog prices, home collection zones, collection agents, today's schedule, and upload patient results (PDF).
-- **Admin Panel**: Track platform KPIs, approve/suspend lab partners, onboard new labs, handle booking disputes, pay out commissions to labs, and configure platform settings.
-- **Custom Vanilla CSS Design System**: Features a high-fidelity glassmorphic aesthetic, responsive dark/light modes, curated HSL color themes, smooth transitions, and intuitive layouts.
+## 🚀 Tech Stack
 
-## Directory Structure
+- **Frontend:** React.js, Vite, React Router DOM, Vanilla CSS (Glassmorphism UI), Lucide React Icons
+- **Backend:** Node.js, Express.js
+- **Database:** MongoDB (Mongoose)
+- **Real-time:** Socket.IO (Live Tracking & Chat)
+- **Authentication:** JWT (JSON Web Tokens), Role-Based Access Control (RBAC)
+- **Deployment:** Docker & Docker Compose
 
-```
-Lab Test Booking/
-├── client/             # Frontend React (Vite) application
-├── server/             # Backend Node.js / Express server
-├── docker-compose.yml  # Docker environment config
-├── .gitignore          # Version control file exclusions
-└── README.md           # Documentation
-```
+---
 
-## Setup & Running Locally
+## 🎯 Key Modules & Features
 
-### Option A: Running Manually
+### 1. Patient Portal
+- **Advanced Search & Filter:** Browse test catalogs, compare prices, and filter by distance or lab rating.
+- **Dual Booking Modes:** Choose between visiting the lab in person (Walk-in) or requesting Home Sample Collection.
+- **Secure Payments:** Integrated PayHere payment gateway checkout.
+- **Live Agent Tracking:** Real-time map interface to track the assigned phlebotomist using WebSockets.
+- **Digital Reports:** Instant PDF report downloads from the secure dashboard once released by the lab.
+- **Feedback System:** Rate and review completed tests/labs.
 
-#### 1. Backend Setup
-1. Open a terminal and navigate to `server/`:
-   ```bash
-   cd server
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Create a `.env` file from sample config:
-   ```env
-   PORT=5000
-   MONGO_URI=mongodb://localhost:27017/lab_test_booking
-   JWT_SECRET=super_secret_lab_jwt_token_2026_dev
-   ```
-4. Seed the database:
-   ```bash
-   npm run seed
-   ```
-5. Start the development server:
-   ```bash
-   npm run dev
-   ```
+### 2. Lab Partner Dashboard
+- **Booking Management:** View, accept, and manage incoming test appointments.
+- **Logistics & Dispatch:** Assign home collection agents to bookings and manage service zones.
+- **Results Portal:** Securely upload and attach PDF medical reports to patient bookings.
+- **Financial Payouts:** Track revenue and request balance payouts from the platform admin.
+- **Review Management:** Reply to or delete patient feedback directly from the dashboard.
+- **Profile & Catalog:** Manage offered tests, pricing, and lab operational hours.
 
-#### 2. Frontend Setup
-1. Open a separate terminal and navigate to `client/`:
-   ```bash
-   cd client
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the Vite development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the local site at `http://localhost:5173`.
+### 3. Admin Control Panel
+- **Global KPI Dashboard:** Real-time metrics on platform revenue, active labs, and patient growth.
+- **Lab Verification:** Approve or suspend new laboratory partner registrations.
+- **Financial Hub:** Process withdrawal requests and transfer funds to lab partners.
+- **Dispute Resolution:** Handle and monitor canceled bookings and refunds.
+- **Global Settings:** Configure platform-wide variables and commission rates.
 
-### Option B: Running with Docker Compose
+---
 
-1. In the root directory, run:
+## 🛠️ Setup & Installation
+
+### Option 1: Docker (Recommended)
+Ensure Docker and Docker Compose are installed on your machine.
+1. Clone the repository.
+2. Run the following command in the root directory:
    ```bash
    docker-compose up --build
    ```
-2. The client will be available at `http://localhost:5173` and the server at `http://localhost:5000`.
+3. The frontend will be available at `http://localhost:5173` and the API at `http://localhost:5000`.
 
-## Developer Testing Credentials
-- **Admin**: `admin@labflow.lk` / `admin123`
-- **Lab Partner**: `contact@lankahospitals.lk` / `lanka123`
-- **Patient**: Phone OTP login (mock panel provided on UI, or view terminal/server logs for generated OTP).
+### Option 2: Manual Setup
+
+#### 1. Backend (Server) Setup
+```bash
+cd server
+npm install
+```
+Create a `.env` file in the `server` directory:
+```env
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/lab_test_booking
+JWT_SECRET=super_secret_lab_jwt_token_2026_dev
+PAYHERE_MERCHANT_ID=123456
+PAYHERE_SECRET=secret
+```
+Seed the database with sample data:
+```bash
+npm run seed
+```
+Start the server:
+```bash
+npm run dev
+```
+
+#### 2. Frontend (Client) Setup
+Open a new terminal.
+```bash
+cd client
+npm install
+```
+Start the frontend:
+```bash
+npm run dev
+```
+
+---
+
+## 🔐 Demo Credentials
+
+Use the following accounts to test the different portals after running the seeder:
+
+| Role | Email | Password |
+|------|-------|----------|
+| **Admin** | `admin@labflow.lk` | `admin123` |
+| **Lab Partner** | `contact@lankahospitals.lk` | `lanka123` |
+| **Lab Partner** | `info@asiri.lk` | `asiri123` |
+
+*Note: Patient login utilizes OTP verification. During development, the OTP is printed directly in the backend terminal console for easy login.*
+
+---
+
+## 📡 WebSockets Architecture
+LabFlow uses a real-time event-driven architecture to keep patients updated:
+- `bookingStatusUpdate`: Notifies the patient instantly when their report is ready to download.
+- `locationUpdate`: Emits live GPS coordinates from the delivery agent to the patient's tracking map.
+- `chatMessage`: Powers the built-in real-time support chatbot system.
