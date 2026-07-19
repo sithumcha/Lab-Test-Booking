@@ -19,6 +19,20 @@ const sendSMS = async (phone, message) => {
 };
 
 /**
+ * Send WhatsApp message to a phone number
+ * @param {string} phone Patient's phone number
+ * @param {string} message Message content
+ * @returns {Promise<boolean>} Success indicator
+ */
+const sendWhatsApp = async (phone, message) => {
+  console.log('\n==================================================');
+  console.log(`[WHATSAPP SENDER] TO: ${phone}`);
+  console.log(`[WHATSAPP SENDER] MSG: ${message}`);
+  console.log('==================================================\n');
+  return true;
+};
+
+/**
  * Send an OTP code to a phone number
  * @param {string} phone Patient's phone number
  * @param {string} otp OTP code
@@ -31,5 +45,6 @@ const sendOTP = async (phone, otp) => {
 
 module.exports = {
   sendSMS,
-  sendOTP
+  sendOTP,
+  sendWhatsApp
 };

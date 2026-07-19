@@ -164,15 +164,15 @@ const LabResults = () => {
 
       formData.append('notes', notes);
       
-      // Save key-value metrics for the database (if generating)
-      if (activeTab === 'generate') {
-        const dbMetrics = {};
-        metrics.forEach(m => {
-          if (m.name.trim() !== '' && m.value.trim() !== '') {
-            const key = m.name.toLowerCase().replace(/[^a-z0-9]/g, '_');
-            dbMetrics[key] = parseFloat(m.value) || m.value;
-          }
-        });
+      // Save key-value metrics for the database
+      const dbMetrics = {};
+      metrics.forEach(m => {
+        if (m.name.trim() !== '' && m.value.trim() !== '') {
+          const key = m.name; // Keep the original name for graphs
+          dbMetrics[key] = parseFloat(m.value) || m.value;
+        }
+      });
+      if (Object.keys(dbMetrics).length > 0) {
         formData.append('metrics', JSON.stringify(dbMetrics));
       }
 
@@ -283,30 +283,32 @@ const LabResults = () => {
               </button>
             </div>
 
-            {activeTab === 'upload' ? (
-              <div className="form-group fade-in">
+            {activeTab === 'upload' && (
+              <div className="form-group fade-in" style={{ marginBottom: '24px' }}>
                 <label>Select Report PDF File</label>
                 <input type="file" accept=".pdf" className="form-input" onChange={(e) => setFile(e.target.files[0])} style={{ padding: '8px 12px' }} />
               </div>
-            ) : (
-              <div className="fade-in">
-                <label className="form-label">Test Metrics Data</label>
-                {metrics.map((metric, index) => (
-                  <div key={index} style={{ display: 'flex', gap: '10px', marginBottom: '12px', alignItems: 'center' }}>
-                    <input type="text" placeholder="Metric Name (e.g. Sugar)" className="form-input" value={metric.name} onChange={(e) => handleMetricChange(index, 'name', e.target.value)} style={{ flex: 2 }} />
-                    <input type="text" placeholder="Value (e.g. 95)" className="form-input" value={metric.value} onChange={(e) => handleMetricChange(index, 'value', e.target.value)} style={{ flex: 1 }} />
-                    <input type="text" placeholder="Unit (e.g. mg/dL)" className="form-input" value={metric.unit} onChange={(e) => handleMetricChange(index, 'unit', e.target.value)} style={{ flex: 1 }} />
-                    <input type="text" placeholder="Range (e.g. 70-100)" className="form-input" value={metric.referenceRange} onChange={(e) => handleMetricChange(index, 'referenceRange', e.target.value)} style={{ flex: 1.5 }} />
-                    <button type="button" onClick={() => handleRemoveMetric(index)} className="btn btn-danger" style={{ padding: '10px' }} title="Remove Row">
-                      <Trash2 size={16} />
-                    </button>
-                  </div>
-                ))}
-                <button type="button" onClick={handleAddMetric} className="btn btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', padding: '6px 12px', marginBottom: '20px' }}>
-                  <Plus size={14} /> Add Metric Row
-                </button>
-              </div>
             )}
+
+            <div className="fade-in" style={{ marginBottom: '24px' }}>
+              <label className="form-label">
+                Test Metrics Data {activeTab === 'upload' ? '(Optional for Trends/Graphs)' : ''}
+              </label>
+              {metrics.map((metric, index) => (
+                <div key={index} style={{ display: 'flex', gap: '10px', marginBottom: '12px', alignItems: 'center' }}>
+                  <input type="text" placeholder="Metric Name (e.g. Sugar)" className="form-input" value={metric.name} onChange={(e) => handleMetricChange(index, 'name', e.target.value)} style={{ flex: 2 }} />
+                  <input type="text" placeholder="Value (e.g. 95)" className="form-input" value={metric.value} onChange={(e) => handleMetricChange(index, 'value', e.target.value)} style={{ flex: 1 }} />
+                  <input type="text" placeholder="Unit (e.g. mg/dL)" className="form-input" value={metric.unit} onChange={(e) => handleMetricChange(index, 'unit', e.target.value)} style={{ flex: 1 }} />
+                  <input type="text" placeholder="Range (e.g. 70-100)" className="form-input" value={metric.referenceRange} onChange={(e) => handleMetricChange(index, 'referenceRange', e.target.value)} style={{ flex: 1.5 }} />
+                  <button type="button" onClick={() => handleRemoveMetric(index)} className="btn btn-danger" style={{ padding: '10px' }} title="Remove Row">
+                    <Trash2 size={16} />
+                  </button>
+                </div>
+              ))}
+              <button type="button" onClick={handleAddMetric} className="btn btn-secondary" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', padding: '6px 12px' }}>
+                <Plus size={14} /> Add Metric Row
+              </button>
+            </div>
 
             <div className="form-group">
               <label>Pathologist Notes / Remarks (Optional)</label>

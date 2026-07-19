@@ -1,4 +1,4 @@
-const { sendSMS } = require('./sms.service');
+const { sendSMS, sendWhatsApp } = require('./sms.service');
 const { sendEmail } = require('./email.service');
 const formatLKR = require('../utils/formatLKR');
 
@@ -25,6 +25,7 @@ const sendBookingConfirmation = async (booking, user) => {
 
   await Promise.all([
     user.phone ? sendSMS(user.phone, phoneMsg) : Promise.resolve(),
+    user.phone ? sendWhatsApp(user.phone, phoneMsg) : Promise.resolve(),
     user.email ? sendEmail({ to: user.email, subject: 'Booking Confirmed - LabFlow', text: phoneMsg, html: emailHtml }) : Promise.resolve()
   ]);
 };
@@ -48,6 +49,7 @@ const sendAgentDispatchedAlert = async (booking, agent, user) => {
 
   await Promise.all([
     user.phone ? sendSMS(user.phone, msg) : Promise.resolve(),
+    user.phone ? sendWhatsApp(user.phone, msg) : Promise.resolve(),
     user.email ? sendEmail({ to: user.email, subject: 'Sample Collection Dispatched - LabFlow', text: msg, html: emailHtml }) : Promise.resolve()
   ]);
 };
@@ -70,6 +72,7 @@ const sendResultReadyAlert = async (booking, user) => {
 
   await Promise.all([
     user.phone ? sendSMS(user.phone, msg) : Promise.resolve(),
+    user.phone ? sendWhatsApp(user.phone, msg) : Promise.resolve(),
     user.email ? sendEmail({ to: user.email, subject: 'Lab Test Reports Ready - LabFlow', text: msg, html: emailHtml }) : Promise.resolve()
   ]);
 };

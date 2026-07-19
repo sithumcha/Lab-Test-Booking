@@ -4,6 +4,12 @@ LabFlow is a premium, full-stack healthcare platform connecting patients with di
 
 The platform is split into three powerful portals: **Patient Portal**, **Lab Partner Portal**, and **Admin Dashboard**.
 
+## 📸 Project Preview
+
+### Landing Page (Theme Toggled)
+![LabFlow Light Mode](screenshots/home_light.png)
+![LabFlow Dark Mode](screenshots/home_dark.png)
+
 ## 🚀 Tech Stack
 
 - **Frontend:** React.js, Vite, React Router DOM, Vanilla CSS (Glassmorphism UI), Lucide React Icons
@@ -18,14 +24,24 @@ The platform is split into three powerful portals: **Patient Portal**, **Lab Par
 ## 🎯 Key Modules & Features
 
 ### 1. Patient Portal
+
+![Patient Dashboard](screenshots/patient_dashboard.png)
+
 - **Advanced Search & Filter:** Browse test catalogs, compare prices, and filter by distance or lab rating.
+
+  ![Tests Catalog](screenshots/tests_catalog.png)
+
 - **Dual Booking Modes:** Choose between visiting the lab in person (Walk-in) or requesting Home Sample Collection.
-- **Secure Payments:** Integrated PayHere payment gateway checkout.
+- **Interactive Checkout Wizard:** A premium step-by-step booking stepper guiding the user through the process.
+- **Visual Credit Card Payment Interface:** A stunning, interactive virtual credit card UI for PayHere online payments.
 - **Live Agent Tracking:** Real-time map interface to track the assigned phlebotomist using WebSockets.
 - **Digital Reports:** Instant PDF report downloads from the secure dashboard once released by the lab.
 - **Feedback System:** Rate and review completed tests/labs.
 
 ### 2. Lab Partner Dashboard
+
+![Lab Partner Dashboard](screenshots/lab_dashboard.png)
+
 - **Booking Management:** View, accept, and manage incoming test appointments.
 - **Logistics & Dispatch:** Assign home collection agents to bookings and manage service zones.
 - **Results Portal:** Securely upload and attach PDF medical reports to patient bookings.
@@ -34,11 +50,29 @@ The platform is split into three powerful portals: **Patient Portal**, **Lab Par
 - **Profile & Catalog:** Manage offered tests, pricing, and lab operational hours.
 
 ### 3. Admin Control Panel
+
+![Admin Dashboard](screenshots/admin_dashboard.png)
+
 - **Global KPI Dashboard:** Real-time metrics on platform revenue, active labs, and patient growth.
 - **Lab Verification:** Approve or suspend new laboratory partner registrations.
 - **Financial Hub:** Process withdrawal requests and transfer funds to lab partners.
 - **Dispute Resolution:** Handle and monitor canceled bookings and refunds.
 - **Global Settings:** Configure platform-wide variables and commission rates.
+
+### 4. Doctor Portal (New)
+- **Doctor Registration & Login:** Dedicated authentication flow with SLMC number validation.
+- **Referred Bookings Dashboard:** Doctors can view all lab test bookings referred by them in a centralized dashboard.
+- **Digital Report Access:** Doctors can securely view patient PDF test results immediately after lab upload.
+- **Online Consultation Hub:** Built-in messaging system allowing real-time chat between the doctor and patient regarding the lab results.
+
+### 5. Advanced Features & Premium UX (New)
+
+![AI Symptom Checker](screenshots/ai_symptom_checker.png)
+
+- **AI Medical Report Analyzer:** Integrated with Google Gemini API to analyze complex lab reports and provide simplified, patient-friendly summaries.
+- **MFA Security:** Simulated OTP and verification checks when accessing sensitive pathology reports.
+- **Premium Glassmorphism UI:** The entire application features a stunning, state-of-the-art glassmorphic design with subtle micro-animations, vibrant gradients, and a sleek dark-mode aesthetic.
+- **Role-Based Dynamic Routing:** Secure middleware that automatically redirects Users, Doctors, Admins, and Labs to their respective customized dashboards upon login.
 
 ---
 
@@ -99,6 +133,7 @@ Use the following accounts to test the different portals after running the seede
 | **Admin** | `admin@labflow.lk` | `admin123` |
 | **Lab Partner** | `contact@lankahospitals.lk` | `lanka123` |
 | **Lab Partner** | `info@asiri.lk` | `asiri123` |
+| **Doctor** | (Register a new account) | - |
 
 *Note: Patient login utilizes OTP verification. During development, the OTP is printed directly in the backend terminal console for easy login.*
 

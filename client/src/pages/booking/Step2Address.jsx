@@ -3,8 +3,9 @@ import { useNavigate } from 'react-router-dom';
 import { useBooking } from '../../hooks/useBooking';
 import BookingStepper from '../../components/booking/BookingStepper';
 import AddressPicker from '../../components/booking/AddressPicker';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Stethoscope } from 'lucide-react';
 import useAuth from '../../hooks/useAuth';
+import axiosInstance from '../../api/axiosInstance';
 
 const Step2Address = () => {
   const navigate = useNavigate();
@@ -16,6 +17,8 @@ const Step2Address = () => {
     address,
     location,
     updateCollectionAddress,
+    referredDoctor,
+    updateReferredDoctor,
     submitBooking,
     updateStep,
     loading
@@ -23,15 +26,25 @@ const Step2Address = () => {
 
   const { user } = useAuth();
   const [bookingFor, setBookingFor] = useState('self');
+  const [doctors, setDoctors] = useState([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   useEffect(() => {
     updateStep(2);
-    // Redirect back to step 1 if cart/lab is missing
     if (!selectedLab || selectedTests.length === 0) {
       navigate('/tests');
     }
+
+    const fetchDoctors = async () => {
+      try {
+        const res = await axiosInstance.get('/doctors/list');
+        setDoctors(res.data.data);
+      } catch (err) {
+        console.error('Failed to fetch doctors', err);
+      }
+    };
+    fetchDoctors();
   }, [selectedLab, selectedTests]);
 
   const handleSubmit = async () => {
@@ -91,6 +104,24 @@ const Step2Address = () => {
                 <option key={m._id} value={m._id}>{m.name} ({m.relation})</option>
               ))}
             </select>
+          </div>
+
+          <div className="glass-card" style={{ marginBottom: '24px', padding: '20px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.85rem', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '8px' }}>
+              <Stethoscope size={16} color="var(--primary)" /> Referring Doctor (Optional)
+            </label>
+            <select
+              className="form-input"
+              value={referredDoctor || ''}
+              onChange={(e) => updateReferredDoctor(e.target.value || null)}
+              style={{ width: '100%', background: 'rgba(0,0,0,0.02)' }}
+            >
+              <option value="">No Referral / Self</option>
+              {doctors.map(doc => (
+                <option key={doc._id} value={doc._id}>Dr. {doc.name} - {doc.specialization} ({doc.hospital})</option>
+              ))}
+            </select>
+            <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', marginTop: '8px' }}>Select a doctor if you want them to automatically receive your digital PDF results.</p>
           </div>
 
           <h2 style={{ fontSize: '1.4rem', color: 'var(--text-primary)', marginBottom: '20px' }}>Select Collection Preference</h2>

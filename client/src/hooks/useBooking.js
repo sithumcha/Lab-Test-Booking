@@ -9,6 +9,7 @@ import {
   setCollectionType,
   setCollectionAddress,
   setStep,
+  setReferredDoctor,
   bookingStart,
   bookingSuccess,
   bookingFailure,
@@ -47,6 +48,10 @@ export const useBooking = () => {
     dispatch(setStep(step));
   };
 
+  const updateReferredDoctor = (doctorId) => {
+    dispatch(setReferredDoctor(doctorId));
+  };
+
   const submitBooking = async (extraParams = {}) => {
     dispatch(bookingStart());
     try {
@@ -58,6 +63,7 @@ export const useBooking = () => {
         timeSlot: bookingState.selectedSlot,
         address: bookingState.collectionType === 'home' ? bookingState.address : undefined,
         location: bookingState.collectionType === 'home' ? bookingState.location : undefined,
+        referredBy: bookingState.referredDoctor,
         ...extraParams
       };
 
@@ -95,6 +101,7 @@ export const useBooking = () => {
     updateCollectionType,
     updateCollectionAddress,
     updateStep,
+    updateReferredDoctor,
     submitBooking,
     checkoutPayment,
     resetFlow

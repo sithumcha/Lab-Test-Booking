@@ -2,8 +2,10 @@ import React, { useEffect, useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { bookingApi } from '../../api/bookingApi';
 import useAuth from '../../hooks/useAuth';
-import { ArrowLeft, FileText, Download, ExternalLink, ShieldCheck, KeyRound, AlertCircle, Star } from 'lucide-react';
+import { ArrowLeft, FileText, Download, ExternalLink, ShieldCheck, KeyRound, AlertCircle, Star, Sparkles, X, MessageCircle } from 'lucide-react';
 import axiosInstance from '../../api/axiosInstance';
+import ReactMarkdown from 'react-markdown';
+import ConsultationChat from '../../components/chat/ConsultationChat';
 
 const Results = () => {
   const { id } = useParams(); // Booking ID
@@ -31,6 +33,14 @@ const Results = () => {
   const [rating, setRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [submittingReview, setSubmittingReview] = useState(false);
+
+  // AI Analysis States
+  const [aiAnalysis, setAiAnalysis] = useState('');
+  const [analyzing, setAnalyzing] = useState(false);
+  const [showAiModal, setShowAiModal] = useState(false);
+
+  // Chat State
+  const [showChat, setShowChat] = useState(false);
 
   // Initialize and dispatch Mock OTP
   useEffect(() => {
@@ -119,6 +129,20 @@ const Results = () => {
       alert(err.response?.data?.message || 'Failed to submit review');
     } finally {
       setSubmittingReview(false);
+    }
+  };
+
+  const handleAnalyzeWithAI = async () => {
+    setShowAiModal(true);
+    if (aiAnalysis) return; // Already analyzed
+    setAnalyzing(true);
+    try {
+      const res = await axiosInstance.post('/ai/analyze-report', { resultId: result._id });
+      setAiAnalysis(res.data.data);
+    } catch (err) {
+      setAiAnalysis('❌ Failed to analyze report: ' + (err.response?.data?.message || err.message));
+    } finally {
+      setAnalyzing(false);
     }
   };
 
@@ -267,6 +291,24 @@ const Results = () => {
               <span>Open in New Tab</span>
             </a>
             <button
+              onClick={handleAnalyzeWithAI}
+              className="btn"
+              style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'linear-gradient(135deg, #a855f7 0%, #8b5cf6 100%)', color: 'white', border: 'none' }}
+            >
+              <Sparkles size={16} />
+              <span>Analyze with AI</span>
+            </button>
+            {booking.referredBy && (
+              <button
+                onClick={() => setShowChat(true)}
+                className="btn"
+                style={{ display: 'flex', alignItems: 'center', gap: '8px', background: 'var(--primary)', color: 'white', border: 'none' }}
+              >
+                <MessageCircle size={16} />
+                <span>Consult Doctor</span>
+              </button>
+            )}
+            <button
               onClick={handleRequestDownload}
               className="btn btn-primary"
               style={{ display: 'flex', alignItems: 'center', gap: '8px' }}
@@ -327,6 +369,54 @@ const Results = () => {
           ></iframe>
         </div>
       </div>
+
+      {/* AI Analysis Modal */}
+      {showAiModal && (
+        <div style={{
+          position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+          background: 'rgba(0,0,0,0.7)',
+          backdropFilter: 'blur(5px)',
+          zIndex: 1000,
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          padding: '20px'
+        }}>
+          <div className="glass-card fade-in" style={{ padding: '30px', maxWidth: '600px', width: '100%', maxHeight: '80vh', overflowY: 'auto', position: 'relative' }}>
+            <button 
+              onClick={() => setShowAiModal(false)}
+              style={{ position: 'absolute', top: '20px', right: '20px', background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}
+            >
+              <X size={24} />
+            </button>
+            
+            <h2 style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1.4rem', color: 'var(--text-primary)', marginBottom: '20px' }}>
+              <Sparkles size={24} color="#a855f7" />
+              AI Report Analysis
+            </h2>
+
+            {analyzing ? (
+              <div style={{ textAlign: 'center', padding: '40px 0', color: 'var(--text-secondary)' }}>
+                <div style={{ 
+                  display: 'inline-block',
+                  width: '40px', height: '40px',
+                  border: '3px solid rgba(168, 85, 247, 0.2)',
+                  borderTopColor: '#a855f7',
+                  borderRadius: '50%',
+                  animation: 'spin 1s linear infinite',
+                  marginBottom: '16px'
+                }}></div>
+                <p>Reading PDF and analyzing medical data...</p>
+                <style>
+                  {`@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }`}
+                </style>
+              </div>
+            ) : (
+              <div style={{ color: 'var(--text-primary)', fontSize: '0.95rem', lineHeight: '1.6' }} className="markdown-body">
+                <ReactMarkdown>{aiAnalysis}</ReactMarkdown>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Password protection dialog modal */}
       {showPasswordModal && (
@@ -437,6 +527,17 @@ const Results = () => {
             </form>
           </div>
         </div>
+      )}
+
+      {/* Chat UI */}
+      {showChat && booking.referredBy && (
+        <ConsultationChat 
+          bookingId={booking._id} 
+          receiverId={booking.referredBy._id || booking.referredBy} 
+          receiverName="Referred Doctor"
+          receiverRole="doctor"
+          onClose={() => setShowChat(false)} 
+        />
       )}
     </div>
   );

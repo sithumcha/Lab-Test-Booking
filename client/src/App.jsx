@@ -13,6 +13,7 @@ import GlobalSocketListener from './components/common/GlobalSocketListener';
 import PrivateRoute from './routes/PrivateRoute';
 import LabRoute from './routes/LabRoute';
 import AdminRoute from './routes/AdminRoute';
+import DoctorRoute from './routes/DoctorRoute';
 
 // Public pages
 import Landing from './pages/public/Landing';
@@ -21,6 +22,7 @@ import TestDetail from './pages/public/TestDetail';
 import Labs from './pages/public/Labs';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
+import DoctorRegister from './pages/doctor/DoctorRegister';
 
 // Booking steps
 import Step1SelectLab from './pages/booking/Step1SelectLab';
@@ -33,6 +35,8 @@ import Dashboard from './pages/patient/Dashboard';
 import Results from './pages/patient/Results';
 import Profile from './pages/patient/Profile';
 import TrackAgent from './pages/patient/TrackAgent';
+import AiSymptomChecker from './pages/patient/AiSymptomChecker';
+import HealthTrends from './pages/patient/HealthTrends';
 
 // Lab portals
 import LabDashboard from './pages/lab/LabDashboard';
@@ -48,6 +52,9 @@ import LabReviews from './pages/lab/LabReviews';
 
 // Admin portals
 import AdminDashboard from './pages/admin/AdminDashboard';
+
+// Doctor portals
+import DoctorDashboard from './pages/doctor/DoctorDashboard';
 
 function App() {
   return (
@@ -71,8 +78,10 @@ function App() {
               <Route path="/labs" element={<Labs />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
+              <Route path="/register/doctor" element={<DoctorRegister />} />
               <Route path="/about" element={<Landing />} />
               <Route path="/how-it-works" element={<Landing />} />
+              <Route path="/ai-symptoms" element={<AiSymptomChecker />} />
 
               {/* Protected Patient Routes */}
               <Route element={<PrivateRoute />}>
@@ -84,6 +93,7 @@ function App() {
                 <Route path="/book/confirm" element={<ConfirmBooking />} />
                 <Route path="/results/:id" element={<Results />} />
                 <Route path="/track/:bookingId" element={<TrackAgent />} />
+                <Route path="/health-trends" element={<HealthTrends />} />
               </Route>
 
               {/* Protected Lab Partner Routes */}
@@ -98,6 +108,11 @@ function App() {
                 <Route path="/lab/payouts" element={<LabPayouts />} />
                 <Route path="/lab/dispatch" element={<LabDispatch />} />
                 <Route path="/lab/reviews" element={<LabReviews />} />
+              </Route>
+
+              {/* Protected Doctor Routes */}
+              <Route element={<DoctorRoute />}>
+                <Route path="/doctor/dashboard" element={<DoctorDashboard />} />
               </Route>
 
               {/* Protected Admin Routes */}

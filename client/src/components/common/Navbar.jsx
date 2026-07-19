@@ -4,7 +4,7 @@ import useAuth from '../../hooks/useAuth';
 import NotificationBell from './NotificationBell';
 import { useThemeLanguage } from './ThemeLanguageContext';
 import { translations } from '../../utils/translations';
-import { Activity, LogOut, User as UserIcon, Bell } from 'lucide-react';
+import { Activity, LogOut, User as UserIcon, Bell, Sparkles } from 'lucide-react';
 import NotificationTray from './NotificationTray';
 
 const Navbar = () => {
@@ -21,6 +21,7 @@ const Navbar = () => {
     if (!user) return '/dashboard';
     if (user.role === 'admin') return '/admin';
     if (user.role === 'lab') return '/lab/dashboard';
+    if (user.role === 'doctor') return '/doctor/dashboard';
     return '/dashboard';
   };
 
@@ -65,6 +66,12 @@ const Navbar = () => {
           <Link to="/labs" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s' }}>{t.labs}</Link>
           <Link to="/about" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s' }}>{t.about}</Link>
           <Link to="/how-it-works" style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 500, transition: 'color 0.2s' }}>{t.howItWorks}</Link>
+          <Link to="/health-trends" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--success)', background: 'rgba(16, 185, 129, 0.1)', padding: '6px 12px', borderRadius: '20px', textDecoration: 'none', fontWeight: 600, transition: 'all 0.2s' }}>
+            <Activity size={14} /> Health Trends
+          </Link>
+          <Link to="/ai-symptoms" style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--primary)', background: 'rgba(59, 130, 246, 0.1)', padding: '6px 12px', borderRadius: '20px', textDecoration: 'none', fontWeight: 600, transition: 'all 0.2s' }}>
+            <Sparkles size={14} /> AI Symptom Checker
+          </Link>
         </div>
 
         <div className="flex-align-center" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>

@@ -4,7 +4,7 @@ import { bookingApi } from '../../api/bookingApi';
 import BookingStepper from '../../components/booking/BookingStepper';
 import PayhereButton from '../../components/booking/PayhereButton';
 import formatLKR from '../../utils/formatLKR';
-import { CheckCircle2, ShieldCheck, Landmark, Trash2 } from 'lucide-react';
+import { CheckCircle2, ShieldCheck, Landmark, Trash2, CreditCard } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const Step3Checkout = () => {
@@ -17,6 +17,26 @@ const Step3Checkout = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [paymentMethod, setPaymentMethod] = useState('online');
+
+  // Card State
+  const [cardName, setCardName] = useState('');
+  const [cardNumber, setCardNumber] = useState('');
+  const [cardExpiry, setCardExpiry] = useState('');
+  const [cardCvv, setCardCvv] = useState('');
+
+  const handleCardNumberChange = (e) => {
+    let val = e.target.value.replace(/\D/g, '');
+    let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+    setCardNumber(formatted);
+  };
+
+  const handleExpiryChange = (e) => {
+    let val = e.target.value.replace(/\D/g, '');
+    if (val.length >= 3) {
+      val = val.slice(0, 2) + '/' + val.slice(2, 4);
+    }
+    setCardExpiry(val);
+  };
 
   useEffect(() => {
     const fetchBookingAndPaymentParams = async () => {
@@ -191,6 +211,74 @@ const Step3Checkout = () => {
               <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>At Lab / On Collection</span>
             </button>
           </div>
+
+          {paymentMethod === 'online' && (
+            <div style={{ marginBottom: '24px' }}>
+              {/* Card Visualization */}
+              <div style={{ 
+                background: 'linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%)',
+                borderRadius: '16px',
+                padding: '24px',
+                color: 'white',
+                marginBottom: '20px',
+                position: 'relative',
+                overflow: 'hidden',
+                boxShadow: '0 10px 25px rgba(59, 130, 246, 0.4)'
+              }}>
+                <div style={{ position: 'absolute', top: '-20px', right: '-20px', width: '150px', height: '150px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%' }}></div>
+                <div style={{ position: 'absolute', bottom: '-40px', left: '-20px', width: '100px', height: '100px', background: 'rgba(255,255,255,0.1)', borderRadius: '50%' }}></div>
+                
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '30px', position: 'relative', zIndex: 1 }}>
+                  <div style={{ width: '50px', height: '35px', background: 'linear-gradient(135deg, #eab308 0%, #fef08a 100%)', borderRadius: '6px' }}></div>
+                  <div style={{ fontSize: '1.2rem', fontWeight: 800, fontStyle: 'italic', letterSpacing: '1px' }}>VISA</div>
+                </div>
+
+                <div style={{ fontSize: '1.4rem', letterSpacing: '3px', marginBottom: '20px', position: 'relative', zIndex: 1, fontFamily: 'monospace' }}>
+                  {cardNumber || '•••• •••• •••• ••••'}
+                </div>
+
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', position: 'relative', zIndex: 1, textTransform: 'uppercase' }}>
+                  <div>
+                    <div style={{ opacity: 0.7, fontSize: '0.65rem', marginBottom: '4px' }}>Card Holder</div>
+                    <div style={{ fontWeight: 600 }}>{cardName || 'YOUR NAME'}</div>
+                  </div>
+                  <div>
+                    <div style={{ opacity: 0.7, fontSize: '0.65rem', marginBottom: '4px' }}>Expires</div>
+                    <div style={{ fontWeight: 600 }}>{cardExpiry || 'MM/YY'}</div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Input Form Fields */}
+              <div style={{ background: 'var(--bg-card)', padding: '20px', borderRadius: '12px', border: '1px solid var(--border-color)' }}>
+                <div style={{ marginBottom: '16px' }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Name on Card</label>
+                  <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-dark)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px 14px' }}>
+                    <input type="text" value={cardName} onChange={(e) => setCardName(e.target.value.toUpperCase())} placeholder="e.g. CHAMINDA SILVA" style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', width: '100%', outline: 'none', fontSize: '0.95rem' }} />
+                  </div>
+                </div>
+
+                <div style={{ marginBottom: '16px' }}>
+                  <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Card Number</label>
+                  <div style={{ display: 'flex', alignItems: 'center', background: 'var(--bg-dark)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px 14px' }}>
+                    <input type="text" value={cardNumber} onChange={handleCardNumberChange} maxLength={19} placeholder="0000 0000 0000 0000" style={{ background: 'transparent', border: 'none', color: 'var(--text-primary)', width: '100%', outline: 'none', fontSize: '0.95rem', letterSpacing: '1px' }} />
+                    <CreditCard size={18} color="var(--text-muted)" />
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', gap: '16px' }}>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>Expiry Date</label>
+                    <input type="text" value={cardExpiry} onChange={handleExpiryChange} maxLength={5} placeholder="MM/YY" style={{ width: '100%', background: 'var(--bg-dark)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px 14px', color: 'var(--text-primary)', outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box' }} />
+                  </div>
+                  <div style={{ flex: 1 }}>
+                    <label style={{ display: 'block', fontSize: '0.85rem', color: 'var(--text-secondary)', marginBottom: '8px' }}>CVV</label>
+                    <input type="text" value={cardCvv} onChange={(e) => setCardCvv(e.target.value.replace(/\D/g, ''))} maxLength={4} placeholder="123" style={{ width: '100%', background: 'var(--bg-dark)', border: '1px solid var(--border-color)', borderRadius: '8px', padding: '12px 14px', color: 'var(--text-primary)', outline: 'none', fontSize: '0.95rem', boxSizing: 'border-box' }} />
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
 
           {paymentMethod === 'online' && checkoutParams && (
             <PayhereButton

@@ -28,6 +28,9 @@ const payoutRoutes = require('./routes/payout.routes');
 const adminRoutes = require('./routes/admin.routes');
 const chatRoutes = require('./routes/chat.routes');
 const notificationRoutes = require('./routes/notification.routes');
+const doctorRoutes = require('./routes/doctor.routes');
+const aiRoutes = require('./routes/ai.routes');
+const messageRoutes = require('./routes/message.routes');
 
 // Import middlewares
 const { errorHandler } = require('./middleware/errorHandler');
@@ -66,6 +69,9 @@ app.use('/api/payouts', payoutRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/notifications', notificationRoutes);
+app.use('/api/doctors', doctorRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/messages', messageRoutes);
 
 // Base route for health check
 app.get('/', (req, res) => {

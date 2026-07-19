@@ -13,6 +13,11 @@ const BookingSchema = new mongoose.Schema({
   patientName: {
     type: String
   },
+  referredBy: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Doctor',
+    default: null
+  },
   labId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Lab',

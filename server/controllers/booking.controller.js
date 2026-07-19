@@ -20,7 +20,8 @@ const createBooking = async (req, res) => {
       address,
       location,
       familyMemberId,
-      patientName
+      patientName,
+      referredBy
     } = req.body;
 
     if (!labId || !tests || !tests.length || !appointmentDate || !timeSlot) {
@@ -94,7 +95,9 @@ const createBooking = async (req, res) => {
       appointmentDate: new Date(appointmentDate),
       timeSlot,
       address: collectionType === 'home' ? address : undefined,
-      location: collectionType === 'home' ? location : undefined
+      location: collectionType === 'home' ? location : undefined,
+      totalAmount,
+      referredBy: referredBy || null
     });
 
     return res.status(201).json({

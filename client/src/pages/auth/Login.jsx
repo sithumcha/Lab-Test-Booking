@@ -25,6 +25,7 @@ const Login = () => {
     if (isAuthenticated && user) {
       if (user.role === 'admin') navigate('/admin');
       else if (user.role === 'lab') navigate('/lab/dashboard');
+      else if (user.role === 'doctor') navigate('/doctor/dashboard');
       else navigate('/dashboard');
     }
   }, [isAuthenticated, user]);

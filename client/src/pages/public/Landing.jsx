@@ -75,7 +75,7 @@ const Landing = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{ flex: 1, background: 'transparent', border: 'none', color: 'white', fontSize: '1rem', outline: 'none' }}
               />
-              <button type="submit" className="btn btn-primary" style={{ padding: '12px 24px', borderRadius: '40px' }}>
+              <button type="submit" className="btn btn-primary hover-scale" style={{ padding: '12px 24px', borderRadius: '40px', boxShadow: '0 4px 15px rgba(59, 130, 246, 0.4)' }}>
                 Find Tests
               </button>
             </form>
@@ -96,7 +96,7 @@ const Landing = () => {
             />
             
             {/* Floating Glass Badges */}
-            <div className="glass-card" style={{ position: 'absolute', bottom: '40px', left: '-40px', padding: '16px 24px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '12px', animation: 'float 3s ease-in-out infinite' }}>
+            <div className="glass-card floating-element" style={{ position: 'absolute', bottom: '40px', left: '-40px', padding: '16px 24px', borderRadius: '20px', display: 'flex', alignItems: 'center', gap: '12px' }}>
               <div style={{ background: 'var(--success)', width: '12px', height: '12px', borderRadius: '50%' }} />
               <div>
                 <strong style={{ display: 'block', color: 'white' }}>Report Ready</strong>
@@ -139,7 +139,7 @@ const Landing = () => {
           </div>
           
           <div className="grid-4">
-            <Link to="/tests?search=Full Body" className="glass-card feature-card" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
+            <Link to="/tests?search=Full Body" className="glass-card feature-card hover-glow hover-scale" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
               <div style={{ background: 'rgba(236, 72, 153, 0.1)', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', color: 'var(--secondary)' }}>
                 <Heart size={28} />
               </div>
@@ -147,7 +147,7 @@ const Landing = () => {
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Comprehensive screening</p>
             </Link>
 
-            <Link to="/tests?search=Blood" className="glass-card feature-card" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
+            <Link to="/tests?search=Blood" className="glass-card feature-card hover-glow hover-scale" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
               <div style={{ background: 'rgba(239, 68, 68, 0.1)', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', color: '#ef4444' }}>
                 <Droplets size={28} />
               </div>
@@ -155,7 +155,7 @@ const Landing = () => {
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>Diabetes & Infection profiles</p>
             </Link>
 
-            <Link to="/tests?search=Thyroid" className="glass-card feature-card" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
+            <Link to="/tests?search=Thyroid" className="glass-card feature-card hover-glow hover-scale" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
               <div style={{ background: 'rgba(16, 185, 129, 0.1)', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', color: 'var(--success)' }}>
                 <Activity size={28} />
               </div>
@@ -163,7 +163,7 @@ const Landing = () => {
               <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>T3, T4, and TSH levels</p>
             </Link>
 
-            <Link to="/tests?search=Fever" className="glass-card feature-card" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
+            <Link to="/tests?search=Fever" className="glass-card feature-card hover-glow hover-scale" style={{ padding: '30px', textAlign: 'center', display: 'block', textDecoration: 'none' }}>
               <div style={{ background: 'rgba(245, 158, 11, 0.1)', width: '60px', height: '60px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 16px auto', color: 'var(--warning)' }}>
                 <Thermometer size={28} />
               </div>

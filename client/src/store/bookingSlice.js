@@ -8,6 +8,7 @@ const initialState = {
   collectionType: 'walk-in', // 'walk-in' or 'home'
   address: { street: '', city: '', landmark: '' },
   location: { lat: 6.9271, lng: 79.8612 },
+  referredDoctor: null,
   lastCreatedBooking: null,
   activeStep: 1,
   loading: false,
@@ -57,6 +58,9 @@ const bookingSlice = createSlice({
     setStep: (state, action) => {
       state.activeStep = action.payload;
     },
+    setReferredDoctor: (state, action) => {
+      state.referredDoctor = action.payload;
+    },
     bookingStart: (state) => {
       state.loading = true;
       state.error = null;
@@ -84,6 +88,7 @@ export const {
   setCollectionType,
   setCollectionAddress,
   setStep,
+  setReferredDoctor,
   bookingStart,
   bookingSuccess,
   bookingFailure,

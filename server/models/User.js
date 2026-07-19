@@ -26,7 +26,7 @@ const UserSchema = new mongoose.Schema({
   },
   role: { 
     type: String, 
-    enum: ['patient', 'lab', 'admin'], 
+    enum: ['patient', 'lab', 'admin', 'doctor'], 
     default: 'patient' 
   },
   isVerified: { type: Boolean, default: false },
